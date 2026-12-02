@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  oracle-db:
+    image: konnecteam/docker-oracle-12c:sequelize
+    container_name: oracle-db
+    environment:
+      - ORACLE_CHARACTERSET=AL32UTF8
+    ports:
+      - "1521:1521"
+      - "8082:8080"
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+    networks:
+      - odi_network
+
+networks:
+  odi_network:
+    name: oracle-odi_odi_network
+    driver: bridge
+
+volumes:
+  oracle_data:

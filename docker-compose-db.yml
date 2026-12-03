@@ -10,13 +10,14 @@ services:
       - "1521:1521"
       - "8082:8080"
     volumes:
-      - oracle_data:/opt/oracle/oradata
+      - oracle_data:/u01/app/oracle/oradata
+      - ./sqldata:/opt/sqldata
     networks:
       - odi_network
 
 networks:
   odi_network:
-    name: oracle-odi_odi_network
+    name: oracle_odi_network
     driver: bridge
 
 volumes:

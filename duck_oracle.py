@@ -12,12 +12,15 @@ try:
     conn = pyodbc.connect(f'DSN={dsn};UID={user};PWD={password};AUTOCOMMIT=1')
     cursor = conn.cursor()
 
+    cursor.execute("ALTER SESSION SET CURRENT_SCHEMA = SYS")
+    
     # 2️⃣ Fetch table names from Oracle
     cursor.execute("SELECT table_name FROM user_tables")
     rows = cursor.fetchall()
 
     # 3️⃣ Convert to pandas DataFrame
     df = pd.DataFrame(rows, columns=[desc[0] for desc in cursor.description])
+    print(df)
 
     # 4️⃣ Connect to DuckDB (in-memory)
     duckdb_conn = duckdb.connect(database=':memory:')
